@@ -1,0 +1,13 @@
+---
+layout: base
+---
+<article>
+<header><p class="sur">{{ page.rubrique }}{% if page.lieu %}, {{ page.lieu }}{% endif %}, {% include date.html d=page.date %}</p><h1>{{ page.title }}</h1><p class="chapo">{{ page.resume }}</p></header>
+<div class="lecture"><div class="verre texte">
+{% if page.image %}<figure><img src="{{ page.image | relative_url }}" alt="{{ page.image_description | escape }}">{% if page.legende %}<figcaption>{{ page.legende }}</figcaption>{% endif %}</figure>{% endif %}
+{{ content }}
+{% if site.auteur != "" %}<p class="sur">{{ site.auteur }}</p>{% endif %}
+</div>
+<div class="droite">{% if page.sources %}<section class="verre"><h2>Sources</h2><ul class="sources">{% for s in page.sources %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><a href="{{ s.url }}">{{ s.nom }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% assign s = page.previous %}{% unless s %}{% assign s = page.next %}{% endunless %}{% if s %}<h2 class="titre">À lire ensuite</h2>{% include ligne.html p=s %}{% endif %}</div></div>
+</article>

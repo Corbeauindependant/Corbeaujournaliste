@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | escape }} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.resume | default: site.description | escape }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page.resume | default: site.description | escape }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/flux.xml' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/images/icone.svg' | relative_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=4">
+<meta name="theme-color" content="#07050f">
+</head><body>
+<div class="app"><div class="cote">
+<a class="marque" href="{{ '/' | relative_url }}"><span>{% include corbeau.html %}</span>{{ site.title }}</a>
+<nav aria-label="Principale">
+<a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>À la une</a>
+<a href="{{ '/monde/' | relative_url }}"{% if page.url == "/monde/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/></svg>Monde</a>
+<a href="{{ '/europe/' | relative_url }}"{% if page.url == "/europe/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12A7 7 0 0 0 5 9c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Europe</a>
+<a href="{{ '/france/' | relative_url }}"{% if page.url == "/france/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h13l-3 4.500 3 4.500H5"/></svg>France</a>
+<a href="{{ '/articles/' | relative_url }}"{% if page.url == "/articles/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Archives</a>
+</nav>
+<div class="recents"><h2>Derniers articles</h2>{% for p in site.posts limit:4 %}<a href="{{ p.url | relative_url }}">{{ p.title }}<small>{{ p.lieu | default: p.rubrique }}</small></a>{% endfor %}</div>
+</div>
+<div class="coeur">
+<form class="haut" action="{{ '/articles/' | relative_url }}" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input name="q" id="cherche" type="search" aria-label="Rechercher un article" placeholder="Rechercher un article"><button>Chercher</button></form>
+<main>{{ content }}</main>
+<footer><a href="{{ '/a-propos/' | relative_url }}">À propos</a><a href="{{ '/methode/' | relative_url }}">Méthode</a><a href="{{ '/mentions-legales/' | relative_url }}">Mentions légales</a><a href="{{ '/flux.xml' | relative_url }}">Flux RSS</a></footer>
+</div></div>
+</body></html>

@@ -1,0 +1,9 @@
+---
+layout: base
+title: Archives
+permalink: /articles/
+---
+<h1>Archives</h1><p id="rien" hidden>Aucun article ne correspond.</p>
+<div class="cartes" id="l">{% for p in site.posts %}{% include ligne.html p=p %}{% endfor %}</div>
+<script>{const q=document.getElementById('cherche'),n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),f=()=>{let c=0;for(const a of document.getElementById('l').children){a.hidden=!n(a.textContent).includes(n(q.value.trim()));c+=!a.hidden}document.getElementById('rien').hidden=c>0};
+q.value=new URLSearchParams(location.search).get('q')||'';q.addEventListener('input',f);q.form.addEventListener('submit',e=>{e.preventDefault();f()});f()}</script>

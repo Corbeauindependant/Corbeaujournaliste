@@ -1,0 +1,17 @@
+# Les réglages du site. Garde les guillemets.
+title: "Corbeau indépendant"
+bandeau: "Les 10 infos du 28 décembre 2026"   # la ligne au-dessus de la une
+description: "L'essentiel de l'actualité, sources à l'appui."
+auteur: ""        # ton nom ou ton pseudo, affiché sous les articles
+email: ""         # adresse de contact, affichée sur le site si elle est remplie
+
+# Ne touche pas à la suite.
+lang: fr
+timezone: Europe/Paris
+permalink: /:title/
+exclude: [LISEZ-MOI.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: article }
+  - scope: { path: "", type: drafts }
+    values: { layout: article }

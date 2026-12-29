@@ -1,0 +1,7 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>{{ site.title | xml_escape }}</title><link>{{ '/' | absolute_url }}</link><description>{{ site.description | xml_escape }}</description><language>fr</language>
+{% for p in site.posts limit:20 %}<item><title>{{ p.title | xml_escape }}</title><link>{{ p.url | absolute_url }}</link><guid>{{ p.url | absolute_url }}</guid><pubDate>{{ p.date | date_to_rfc822 }}</pubDate><description>{{ p.resume | xml_escape }}</description></item>
+{% endfor %}</channel></rss>
