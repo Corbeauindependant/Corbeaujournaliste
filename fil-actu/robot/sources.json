@@ -1,5 +1,0 @@
-[
-  {"nom": "The Conversation", "site": "https://theconversation.com/fr", "flux": "https://theconversation.com/fr/articles.atom"},
-  {"nom": "allAfrica.com", "site": "https://fr.allafrica.com", "flux": "https://fr.allafrica.com/tools/headlines/rdf/latest/headlines.rdf"},
-  {"nom": "Global Voices", "site": "https://fr.globalvoices.org", "flux": "https://fr.globalvoices.org/feed/"}
-]
