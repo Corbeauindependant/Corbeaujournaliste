@@ -1,0 +1,25 @@
+name: Fil d'actu
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["robot/**", ".github/workflows/fil.yml"]
+permissions:
+  contents: write
+concurrency: fil
+jobs:
+  fil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 robot/fil.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fil
+          git rm -rfq --cached .
+          git add -f fil.json
+          git commit -qm "Fil d'actu"
+          git push -qf origin fil
