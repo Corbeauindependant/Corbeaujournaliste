@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /redaction/
+sitemap: false
+---
+{% assign depot = site.github.repository_nwo | default: "Corbeauindependant/Corbeaujournaliste" %}<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Salle de rédaction | {{ site.title }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="{{ '/images/icone.svg' | relative_url }}"><link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=5"><link rel="stylesheet" href="{{ '/redaction.css' | relative_url }}?v=1">
+</head><body data-depot="{{ depot }}" data-base="{{ '/' | relative_url }}">
+<div class="app redac">
+<header class="barre"><a class="marque" href="{{ '/' | relative_url }}"><span>{% include corbeau.html %}</span>Salle de rédaction</a>
+<nav id="menu" aria-label="Rédaction" hidden><button data-vue="bureau">Mes articles</button><button data-vue="editeur">Écrire</button><button data-vue="reglages">Réglages</button><button id="sortir">Se déconnecter</button></nav></header>
+<main class="coeur">
+
+<section id="v-entree" class="entree"><div class="verre"><h1>Entrer dans la rédaction</h1>
+<p>Ta clé GitHub te sert de mot de passe. Elle reste dans ce navigateur et n'est envoyée qu'à GitHub.</p>
+<label for="cle">Clé d'accès</label><input id="cle" type="password" autocomplete="off" spellcheck="false">
+<label class="coche"><input id="rester" type="checkbox"> Rester connecté sur cet ordinateur</label>
+<p class="alerte" id="e-entree" role="alert"></p><button class="bouton" id="entrer">Entrer</button></div>
+<div class="verre"><h2>Pas encore de clé ?</h2><ol>
+<li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new?name=Corbeau+redaction&description=Publier+des+articles&expires_in=90&contents=write" target="_blank" rel="noopener">la page de création de clé</a>.</li>
+<li>Dans <b>Repository access</b>, choisis <b>Only select repositories</b>, puis ton dépôt <b>{{ depot | split: "/" | last }}</b>.</li>
+<li>Dans <b>Permissions</b>, vérifie que <b>Contents</b> est sur <b>Read and write</b>.</li>
+<li>Clique sur <b>Generate token</b>, copie la clé et colle-la ici.</li></ol><p>Ne donne cette clé à personne : elle permet de modifier ton site.</p></div></section>
+
+<section id="v-bureau" hidden><div class="tete"><div><h1 id="bonjour">Mes articles</h1><p id="stats"></p></div><button class="bouton" id="nouveau">Écrire un article</button></div>
+<div id="brouillons"></div><h2 class="titre">En ligne</h2><div class="cartes" id="liste"><p>Chargement…</p></div></section>
+
+<section id="v-editeur" hidden><div class="tete"><h1 id="e-titre">Nouvel article</h1><p id="sauve" role="status"></p></div>
+<div class="etabli"><div class="colonne">
+<div class="verre"><label for="titre">Titre</label><input id="titre" maxlength="140">
+<label for="resume">Résumé</label><textarea id="resume" rows="2" maxlength="320"></textarea>
+<fieldset><legend>Rubrique</legend><div class="puces" id="rubrique"><button type="button">Monde</button><button type="button">Europe</button><button type="button">France</button></div></fieldset></div>
+<div class="verre"><div class="outils"><label for="corps">Article</label><div class="puces" id="outils"><button type="button" data-o="h2">Intertitre</button><button type="button" data-o="b">Gras</button><button type="button" data-o="i">Italique</button><button type="button" data-o="q">Citation</button><button type="button" data-o="l">Lien</button></div></div>
+<textarea id="corps" rows="18"></textarea><p class="petit" id="mots"></p></div>
+<div class="verre"><h2>Sources</h2><div id="sources"></div><button type="button" class="second" id="plus">Ajouter une source</button></div>
+<div class="verre"><h2>Image</h2><p class="petit">Seulement une photo à toi ou libre de droits.</p><input type="file" id="photo" accept="image/*"><img id="vignette" alt="" hidden>
+<label for="alt">Ce qu'on voit</label><input id="alt"><label for="legende">Crédit et légende</label><input id="legende"><button type="button" class="second" id="sansphoto" hidden>Retirer l'image</button></div>
+</div><div class="colonne">
+<div class="verre pret"><svg id="jauge" viewBox="0 0 120 120" aria-hidden="true"></svg><div><h2 id="niveau"></h2><ul id="points"></ul></div></div>
+<div class="verre"><h2>Sur le globe</h2><canvas id="carte" aria-label="Globe : clique pour placer l'article"></canvas><label for="lieu">Lieu</label><input id="lieu" list="villes"><datalist id="villes"></datalist><p class="petit" id="coord"></p></div>
+<div class="verre"><h2>Aperçu</h2><div class="apercu" id="apercu"></div></div>
+</div></div>
+<div class="publier"><p class="alerte" id="e-editeur" role="alert"></p><button type="button" class="second" id="jeter">Supprimer le brouillon</button><button type="button" class="bouton" id="publier">Publier</button></div></section>
+
+<section id="v-reglages" hidden><h1>Réglages du site</h1><div class="verre etroit"><label for="r-title">Nom du site</label><input id="r-title"><label for="r-bandeau">Titre au-dessus de la une</label><input id="r-bandeau"><label for="r-auteur">Ton nom ou pseudo (public)</label><input id="r-auteur"><label for="r-email">Adresse de contact (publique)</label><input id="r-email" type="email"><p class="alerte" id="e-reglages" role="alert"></p><button class="bouton" id="enregistrer">Enregistrer</button></div></section>
+</main></div>
+<dialog id="boite"><h2 id="b-titre"></h2><p id="b-texte"></p><div class="actions"><button class="second" id="b-non">Annuler</button><button class="bouton" id="b-oui"></button></div></dialog>
+<div id="envol" aria-hidden="true">{% include corbeau.html %}</div>
+<script src="{{ '/redaction.js' | relative_url }}?v=1"></script>
+</body></html>
