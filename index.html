@@ -11,6 +11,8 @@ layout: base
 <section class="verre"><h2>Médias les plus cités</h2><ul class="barres" id="medias"></ul></section>
 </div></div>
 <div class="cartes">{% for p in site.posts offset:1 limit:9 %}{% include ligne.html p=p %}{% endfor %}</div>
+{% assign depot = site.github.repository_nwo | default: "Corbeauindependant/Corbeaujournaliste" %}<section class="verre filbloc"><div class="filtete"><h2>Fil d'actu</h2><a href="{{ '/fil/' | relative_url }}">Tout le fil</a></div><div id="fil" data-max="6" data-src="https://raw.githubusercontent.com/{{ depot }}/fil/fil.json">Chargement du fil…</div></section>
+<script src="{{ '/fil.js' | relative_url }}"></script>
 <script>const INFOS=[{% for p in site.posts limit:10 %}{"t":{{ p.title | jsonify }},"r":{{ p.resume | jsonify }},"g":{{ p.rubrique | jsonify }},"l":{{ p.lieu | jsonify }},"a":{{ p.lat | jsonify }},"o":{{ p.lon | jsonify }},"n":{{ p.rang | jsonify }},"u":{{ p.url | relative_url | jsonify }},"s":[{% for s in p.sources %}{{ s.nom | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],TERRE={{ '/terre.json' | relative_url | jsonify }};</script>
 <script src="{{ '/globe.js' | relative_url }}?v=4"></script>
 {% else %}<h1>Premier article bientôt</h1>{% endif %}

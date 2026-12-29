@@ -7,13 +7,14 @@
 <meta property="og:description" content="{{ page.resume | default: site.description | escape }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/flux.xml' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/images/icone.svg' | relative_url }}">
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=4">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=5">
 <meta name="theme-color" content="#07050f">
 </head><body>
 <div class="app"><div class="cote">
 <a class="marque" href="{{ '/' | relative_url }}"><span>{% include corbeau.html %}</span>{{ site.title }}</a>
 <nav aria-label="Principale">
 <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>À la une</a>
+<a href="{{ '/fil/' | relative_url }}"{% if page.url == "/fil/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h.01M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14"/></svg>Fil d'actu</a>
 <a href="{{ '/monde/' | relative_url }}"{% if page.url == "/monde/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/></svg>Monde</a>
 <a href="{{ '/europe/' | relative_url }}"{% if page.url == "/europe/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12A7 7 0 0 0 5 9c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Europe</a>
 <a href="{{ '/france/' | relative_url }}"{% if page.url == "/france/" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h13l-3 4.500 3 4.500H5"/></svg>France</a>
